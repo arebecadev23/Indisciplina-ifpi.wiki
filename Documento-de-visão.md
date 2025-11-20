@@ -6,12 +6,11 @@ palavras chave
 ## 2.1 Instrução do problema 
 O modelo atual de controle de indisciplinas é ineficiente, além de burocrático. Professores dependem de formulários impressos, que seão entregues aos alunos para assinatura dos responsáveis e caso o aluno não devolva o documento, a comunicação com a família é atrasada. Além disso, os pais não tem acesso ao SUAP, e os professores não podem registrar ocorrências, apenas visualiza-las. Isso vai gerar uma sobrecarga na coordenação e também a falta de acompanhamento das familias. 
 ## 2.2 Problemas a serem resolvido 
-*  Uso excessivo de papel em processos manuais 
-*  Demora na comunicação com responsáveis 
-*  Falta de acesso direto dos pais às ocorreências disciplinares
-*  Ausencia de automação na aplicação de penalidades 
-*  Falta de lembretes para alunos 
-
+O problema é | O processo atual de controle de indisciplinas é manual, lento e burocrático, baseado em formulários impressos.
+-- | --
+O que afeta | Afeta professores, coordenação, alunos e responsáveis, prejudicando o registro, acompanhamento e comunicação das ocorrências.
+O impacto do problema é | Atraso na comunicação com responsáveis, sobrecarga da coordenação, falta de transparência, falta de automação e uso excessivo de papel.
+Uma solução seria | Criar uma plataforma digital que registre ocorrências, automatize notificações, permita assinaturas eletrônicas e forneça acesso para responsáveis e alunos.
 # 3. Descrição da parte interessada e do usuário 
 Parte Interessada / Usuário | Função no Sistema | Benefício
 -- | -- | --
@@ -33,6 +32,12 @@ O sistema será uma plataforma web responsiva com acesso seguro para cada tipo d
 * Aplique critérios automáticos de penalidades conforme as normas da instituição.
 
 # 6. Restrições 
-## 6.1 Restrições de desenvolvimento 
+## 6.1 Restrições de desenvolvimento
+O sistema deverá ser uma aplicação web responsiva, acessível tanto em computadores quanto dispositivos móveis.
+Deverá permitir integração com APIs externas, incluindo a possibilidade de integração futura com o SUAP.
+O desenvolvimento deve respeitar limitações de tempo e recursos da equipe, utilizando tecnologias viáveis para manutenção contínua.
+Além disso, o sistema deve garantir alta disponibilidade, evitando interrupções que comprometam o fluxo disciplinar da instituição. 
 ## 6.2 Restrições de segurança 
+O sistema deve operar dentro de limites rigorosos de segurança, garantindo a proteção dos dados coletados, armazenados e transmitidos. Todas as informações sensíveis precisam ser criptografadas, e o acesso à plataforma será controlado por autenticação segura. Além disso, o projeto deve atender a normas e boas práticas de segurança digital, evitando vulnerabilidades, garantindo integridade das medições e prevenindo acessos não autorizados em qualquer etapa do processo.
 ## 6.3 Restrições de metodologia (processos e ferramentas) 
+O desenvolvimento deve seguir processos padronizados e ferramentas previamente definidas, limitando a equipe ao uso de metodologias ágeis e tecnologias compatíveis com a infraestrutura disponível. As etapas de modelagem, testes e documentação precisam obedecer a um fluxo consistente, evitando improvisações que possam comprometer a qualidade. Além disso, somente ferramentas aprovadas e acessíveis ao time poderão ser utilizadas, garantindo alinhamento, continuidade e rastreabilidade no projeto.
