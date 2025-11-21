@@ -30,14 +30,19 @@ O sistema será uma plataforma web responsiva com acesso seguro para cada tipo d
 * Envie notificações automáticas via  WhatsApp para os responsáveis. 
 * Exiba mensagens alertando os alunos sobre suas infrações.
 * Aplique critérios automáticos de penalidades conforme as normas da instituição.
+# Casos de uso 
+## 6.1 Diagrama de casos de uso
+[APS.drawio](https://github.com/user-attachments/files/23683247/APS.drawio)
 
-# 6. Restrições 
-## 6.1 Restrições de desenvolvimento
+## 6.2 Fluxos de caso de Uso
+
+# 7. Restrições 
+## 7.1 Restrições de desenvolvimento
 O sistema deverá ser uma aplicação web responsiva, acessível tanto em computadores quanto dispositivos móveis.
 Deverá permitir integração com APIs externas, incluindo a possibilidade de integração futura com o SUAP.
 O desenvolvimento deve respeitar limitações de tempo e recursos da equipe, utilizando tecnologias viáveis para manutenção contínua.
 Além disso, o sistema deve garantir alta disponibilidade, evitando interrupções que comprometam o fluxo disciplinar da instituição. 
-## 6.2 Restrições de segurança 
+## 7.2 Restrições de segurança 
 O sistema deve operar dentro de limites rigorosos de segurança, garantindo a proteção dos dados coletados, armazenados e transmitidos. Todas as informações sensíveis precisam ser criptografadas, e o acesso à plataforma será controlado por autenticação segura. Além disso, o projeto deve atender a normas e boas práticas de segurança digital, evitando vulnerabilidades, garantindo integridade das medições e prevenindo acessos não autorizados em qualquer etapa do processo.
 ## 6.3 Restrições de metodologia (processos e ferramentas) 
 O desenvolvimento deve seguir processos padronizados e ferramentas previamente definidas, limitando a equipe ao uso de metodologias ágeis e tecnologias compatíveis com a infraestrutura disponível. As etapas de modelagem, testes e documentação precisam obedecer a um fluxo consistente, evitando improvisações que possam comprometer a qualidade. Além disso, somente ferramentas aprovadas e acessíveis ao time poderão ser utilizadas, garantindo alinhamento, continuidade e rastreabilidade no projeto.
