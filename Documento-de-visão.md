@@ -32,10 +32,55 @@ O sistema será uma plataforma web responsiva com acesso seguro para cada tipo d
 * Aplique critérios automáticos de penalidades conforme as normas da instituição.
 # Casos de uso 
 ## 6.1 Diagrama de casos de uso
-[APS.drawio](https://github.com/user-attachments/files/23683247/APS.drawio)
+![APS](https://github.com/user-attachments/assets/45ad4b43-92f6-4bb2-803b-15df80ef9289)
 
 ## 6.2 Fluxos de caso de Uso
+No caso de professor: O professor acessa o sistema.
+Seleciona o menu “Registrar Ocorrência”.
+* O sistema solicita: aluno, tipo de ocorrência, descrição e data.
+* O professor preenche as informações.
+* O sistema valida os dados.
+* O sistema salva a ocorrência.
+* O sistema gera a advertência (se aplicável).
+* A coordenação é notificada.
 
+No caso de responsável:
+* O sistema envia automaticamente uma notificação ao responsável.
+* O responsável abre a notificação (app, web ou WhatsApp).
+* Visualiza os detalhes da ocorrência.
+* O sistema lista todas as ocorrências do aluno.
+* O responsável abre a ocorrência desejada.
+* Seleciona a opção “Assinar”.
+* O sistema solicita confirmação.
+* O responsável confirma.
+* O sistema registra a assinatura e envia comprovante 
+
+No caso de aluno: 
+* O aluno faz login no sistema.
+* O sistema verifica advertências acumuladas.
+Se houver risco de penalidade, o sistema exibe alerta:
+“Você possui X ocorrências. Procure melhorar seu comportamento.”
+
+Coordenação: 
+* A coordenação acessa a lista de ocorrências.
+* Seleciona uma ocorrência para análise.
+* O sistema exibe detalhes enviados pelo professor.
+
+A coordenação pode:
+* aprovar
+* editar
+* devolver ao professor para ajuste.
+* O sistema registra a ação.
+* O sistema verifica quantidade de ocorrências acumuladas.
+* Quando atinge o limite configurado, o sistema sugere penalidade.
+* A coordenação recebe a sugestão.
+* A coordenação aprova ou ajusta.
+* O sistema emite penalidade e notifica o responsável.
+
+Diretoria de ensino:
+* A diretoria acessa o sistema com perfil administrativo.
+* Seleciona “Ocorrências da Instituição”.
+* O sistema exibe todas as informações consolidadas.
 # 7. Restrições 
 ## 7.1 Restrições de desenvolvimento
 O sistema deverá ser uma aplicação web responsiva, acessível tanto em computadores quanto dispositivos móveis.
@@ -44,5 +89,5 @@ O desenvolvimento deve respeitar limitações de tempo e recursos da equipe, uti
 Além disso, o sistema deve garantir alta disponibilidade, evitando interrupções que comprometam o fluxo disciplinar da instituição. 
 ## 7.2 Restrições de segurança 
 O sistema deve operar dentro de limites rigorosos de segurança, garantindo a proteção dos dados coletados, armazenados e transmitidos. Todas as informações sensíveis precisam ser criptografadas, e o acesso à plataforma será controlado por autenticação segura. Além disso, o projeto deve atender a normas e boas práticas de segurança digital, evitando vulnerabilidades, garantindo integridade das medições e prevenindo acessos não autorizados em qualquer etapa do processo.
-## 6.3 Restrições de metodologia (processos e ferramentas) 
+## 7.3 Restrições de metodologia (processos e ferramentas) 
 O desenvolvimento deve seguir processos padronizados e ferramentas previamente definidas, limitando a equipe ao uso de metodologias ágeis e tecnologias compatíveis com a infraestrutura disponível. As etapas de modelagem, testes e documentação precisam obedecer a um fluxo consistente, evitando improvisações que possam comprometer a qualidade. Além disso, somente ferramentas aprovadas e acessíveis ao time poderão ser utilizadas, garantindo alinhamento, continuidade e rastreabilidade no projeto.
