@@ -30,7 +30,16 @@ O sistema será uma plataforma web responsiva com acesso seguro para cada tipo d
 * Envie notificações automáticas via  WhatsApp para os responsáveis. 
 * Exiba mensagens alertando os alunos sobre suas infrações.
 * Aplique critérios automáticos de penalidades conforme as normas da instituição.
-# Casos de uso 
+# 5. Recursos do Produto(Funcionalidades)
+* Registro digital de advertências pelos professores.
+* Assinaturas eletrônicas para os pais sem a necessidade de ida ao campus.
+* Notificações automáticas enviadas aos responsáveis.
+* Acesso dos responsáveis ao histórico de ocorrências.
+* Alertas para os alunos sobre suas infrações e riscos de penalidade.
+* Revisão e aprovação das ocorrências pela coordenação.
+* Aplicação automática de penalidades conforme as regras da escola.
+* Relatórios gerais para gestão escolar acompanhar o comportamento dos alunos.
+# 6. Casos de uso
 ## 6.1 Diagrama de casos de uso
 ![APS](https://github.com/user-attachments/assets/45ad4b43-92f6-4bb2-803b-15df80ef9289)
 
