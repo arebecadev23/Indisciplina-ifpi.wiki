@@ -12,13 +12,21 @@ O que afeta | Afeta professores, coordenação, alunos e responsáveis, prejudic
 O impacto do problema é | Atraso na comunicação com responsáveis, sobrecarga da coordenação, falta de transparência, falta de automação e uso excessivo de papel.
 Uma solução seria | Criar uma plataforma digital que registre ocorrências, automatize notificações, permita assinaturas eletrônicas e forneça acesso para responsáveis e alunos.
 # 3. Descrição da parte interessada e do usuário 
-Parte Interessada / Usuário | Função no Sistema | Benefício
+## 3.1 Partes Interessadas
+Parte Interessada | Função no Sistema | Benefício
 -- | -- | --
-Professores | Registrar indisciplinas e acompanhar histórico de alunos. | Registro digital sem papel.
-Coordenação | Revisar, aprovar e aplicar penalidades. | Controle centralizado e automatizado.
-Responsáveis | Receber notificações e visualizar histórico do aluno. | Comunicação direta e transparente.
-Alunos | Receber alertas de penalidades e consultar histórico. | Conscientização e acompanhamento do próprio comportamento.
-Gestão Escolar | Supervisionar e gerar relatórios. | Visão geral do comportamento escolar e estatísticas precisas.
+Professores | Garantir que registros disciplinares sejam feitos corretamente e mantidos no sistema. | Processo organizado e sem uso de papel.
+Coordenação | Supervisionar o fluxo de ocorrências, validar registros e aplicar penalidades. | Controle centralizado e automação do processo disciplinar.
+Gestão Escolar | Acompanhar o comportamento geral dos alunos e consultas institucionais. | Relatórios e visão ampla do cenário disciplinar.
+## 3.2 Usuários do Sistema
+
+Usuário | Função no Sistema | Benefício
+-- | -- | --
+Responsáveis (pais/guardião) | Receber notificações, visualizar advertências e confirmar ocorrências. | Comunicação rápida e transparente com a escola.
+Alunos | Consultar advertências e acompanhar seu próprio histórico disciplinar. | Maior consciência sobre seu comportamento.
+Professores | Registrar ocorrências e acompanhar histórico dos alunos. | Processo digital, rápido e sem burocracia.
+Coordenação | Validar, aprovar e revisar ocorrências. | Gerenciamento mais eficiente e automatizado.
+
 
 # 4. Visão geral do produto
 ## 4.1 Perspectiva do produto 
