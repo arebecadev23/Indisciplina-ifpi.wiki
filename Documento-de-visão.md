@@ -44,8 +44,8 @@ O sistema será uma plataforma web responsiva com acesso seguro para cada tipo d
 * Notificações automáticas enviadas aos responsáveis.
 * Acesso dos responsáveis ao histórico de ocorrências.
 * Alertas para os alunos sobre suas infrações e riscos de penalidade.
-* Revisão e aprovação das ocorrências pela coordenação.
-* Aplicação automática de penalidades conforme as regras da escola.
+* Sistema sugere a penalidade de acordo com a descrição do professor.
+* Coordenação revisa a penalidade pelo sistema, edita (se necessário) e dá continuidade. 
 * Relatórios gerais para gestão escolar acompanhar o comportamento dos alunos.
 # 6. Casos de uso
 ## 6.1 Diagrama de casos de uso
