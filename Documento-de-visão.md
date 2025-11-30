@@ -49,7 +49,9 @@ O sistema será uma plataforma web responsiva com acesso seguro para cada tipo d
 * Relatórios gerais para gestão escolar acompanhar o comportamento dos alunos.
 # 6. Casos de uso
 ## 6.1 Diagrama de casos de uso
-![APS](https://github.com/user-attachments/assets/45ad4b43-92f6-4bb2-803b-15df80ef9289)
+
+<img width="1087" height="1472" alt="atualizado drawio" src="https://github.com/user-attachments/assets/d8fcefce-26f4-46c7-91c3-168a25e49867" />
+
 
 ## 6.2 Fluxos de caso de Uso
 No caso de professor: O professor acessa o sistema.
