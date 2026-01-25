@@ -1,43 +1,122 @@
-# 1. Escorpo 
-#### O projeto tem como objetivo digitalizar e automatizar o processo disciplinar no ambiente institucional, substituindo processos manuais, tendo um controle das ocorrências disciplinares. A proposta é ter uma plataforma que: 
-O sistema será independente do SUAP, podendo ser integrado a ele por meio de APIs. O mesmo integrará professores, coordenação, alunos e responsáveis.
-# 2. Problema 
-palavras chave
-## 2.1 Instrução do problema 
-O modelo atual de controle de indisciplinas é ineficiente, além de burocrático. Professores dependem de formulários impressos, que seão entregues aos alunos para assinatura dos responsáveis e caso o aluno não devolva o documento, a comunicação com a família é atrasada. Além disso, os pais não tem acesso ao SUAP, e os professores não podem registrar ocorrências, apenas visualiza-las. Isso vai gerar uma sobrecarga na coordenação e também a falta de acompanhamento das familias. 
-## 2.2 Problemas a serem resolvido 
-O problema é | O processo atual de controle de indisciplinas é manual, lento e burocrático, baseado em formulários impressos.
--- | --
-O que afeta | Afeta professores, coordenação, alunos e responsáveis, prejudicando o registro, acompanhamento e comunicação das ocorrências.
-O impacto do problema é | Atraso na comunicação com responsáveis, sobrecarga da coordenação, falta de transparência, falta de automação e uso excessivo de papel.
-Uma solução seria | Criar uma plataforma digital que registre ocorrências, automatize notificações, permita assinaturas eletrônicas e forneça acesso para responsáveis e alunos.
-# 3. Descrição da parte interessada e do usuário 
-## 3.1 Partes Interessadas
-Parte Interessada | Função no Sistema | Benefício
--- | -- | --
-Professores | Garantir que registros disciplinares sejam feitos corretamente e mantidos no sistema. | Processo organizado e sem uso de papel.
-Coordenação | Supervisionar o fluxo de ocorrências, validar registros e aplicar penalidades. | Controle centralizado e automação do processo disciplinar.
-Gestão Escolar | Acompanhar o comportamento geral dos alunos e consultas institucionais. | Relatórios e visão ampla do cenário disciplinar.
-## 3.2 Usuários do Sistema
+# Documento de Visão – Modelo de Classes  
+**Sistema de Gestão de Indisciplinas**
 
-Usuário | Função no Sistema | Benefício
--- | -- | --
-Responsáveis (pais/guardião) | Receber notificações, visualizar advertências e confirmar ocorrências. | Comunicação rápida e transparente com a escola.
-Alunos | Consultar advertências e acompanhar seu próprio histórico disciplinar. | Maior consciência sobre seu comportamento.
-Professores | Registrar ocorrências e acompanhar histórico dos alunos. | Processo digital, rápido e sem burocracia.
-Coordenação | Validar, aprovar e revisar ocorrências. | Gerenciamento mais eficiente e automatizado.
+## 1. Visão Geral
+O modelo de classes foi projetado para representar as principais entidades e seus relacionamentos no processo de gestão de infrações disciplinares no ambiente institucional. A estrutura utiliza **herança (generalização)** para agrupar os diferentes papéis de usuários a partir da superclasse abstrata **Pessoa**, promovendo reutilização de atributos comuns e melhor organização do sistema.
+
+As **associações entre as classes** refletem o fluxo completo do processo disciplinar, desde o registro da infração até sua análise, notificação dos envolvidos, aplicação de penalidades e conclusão. O modelo busca garantir rastreabilidade, clareza de responsabilidades e aderência ao funcionamento real da instituição.
+
+---
+
+## 2. Diagrama de Classes
+O diagrama de classes apresenta uma visão estrutural do sistema, evidenciando:
+
+- A superclasse **Pessoa** e suas especializações (**Aluno**, **Servidor** e **Responsável**);
+- A centralidade da classe **Infração**, responsável por conectar aluno, professor e curso;
+- As classes institucionais **DiretoriaEnsino** e **DiretoriaGeral**, responsáveis pelo acompanhamento e gestão das ocorrências;
+- As associações que permitem registro, consulta, análise e geração de relatórios.
+<img width="1422" height="1144" alt="classes1 drawio (1)" src="https://github.com/user-attachments/assets/9d96e818-5cb1-4054-a05d-3508590fafe5" />
 
 
-# 4. Visão geral do produto
-## 4.1 Perspectiva do produto 
-O sistema será uma plataforma web responsiva com acesso seguro para cada tipo de usuário. Ele vai eliminar o uso de papel para assinaturas eletrônicas, vai notificar os responsáveis via whatsapp e vai alertar os alunos de suas ocorrencias. A ferramenta propõe unir tecnologia, comunicação e a gestão pedagogica, simplificando o fluxo das advertências tornando-o mais eficiente. 
-## 4.2 Resumo dos recursos 
-### Recursos do produto (Funcionalidades)
-* Permita o registro das advertências pelos professores.
-* Reduza o uso de papel por meio de assinaturas eletrônicas.
-* Envie notificações automáticas via  WhatsApp para os responsáveis. 
-* Exiba mensagens alertando os alunos sobre suas infrações.
-* Aplique critérios automáticos de penalidades conforme as normas da instituição.
+---
+
+## 3. Catálogo de Classes
+
+| Classe | Descrição | Atributos Principais |
+|------|---------|--------------------|
+| Pessoa | Superclasse abstrata que representa qualquer pessoa que interage com o sistema. | nome, email, endereco, numeroCelular |
+| Aluno | Subclasse de Pessoa. Representa o estudante envolvido em infrações disciplinares. | matricula, curso |
+| Responsável | Subclasse de Pessoa. Representa o responsável legal pelo aluno. | parentesco |
+| Servidor | Subclasse de Pessoa. Representa servidores da instituição que utilizam o sistema. | cargo, matricula |
+| Professor | Especialização de Servidor. Representa o docente responsável por registrar infrações. | disciplina |
+| Cargo | Representa o cargo institucional ocupado por um servidor. | tipoCargo |
+| Curso | Representa o curso ao qual o aluno está vinculado. | nome_curso, coordenador |
+| Infração | Representa a ocorrência disciplinar registrada no sistema. | idInfracao, aluno, professor, descricao, tipo, data, status, penalidadeAplicada |
+| DiretoriaEnsino | Responsável pela análise, acompanhamento e validação das infrações. | listaInfracoes |
+| DiretoriaGeral | Instância responsável pelo acompanhamento institucional e relatórios gerais. | — |
+
+---
+
+## 4. Dicionário de Dados
+
+### Classe: Pessoa
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| nome | String(100) | Nome completo da pessoa | Obrigatório |
+| email | String(100) | Email para login e notificações | Obrigatório, Único |
+| endereco | String(150) | Endereço residencial | Obrigatório |
+| numeroCelular | String(20) | Número de celular para contato | Obrigatório |
+
+---
+
+### Classe: Aluno
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| matricula | String(50) | Matrícula única do aluno | Chave Primária |
+| curso | Curso | Curso em que o aluno está matriculado | Obrigatório |
+
+---
+
+### Classe: Responsável
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| parentesco | String(50) | Grau de parentesco com o aluno | Obrigatório |
+
+---
+
+### Classe: Servidor
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| cargo | Cargo | Cargo institucional ocupado | Obrigatório |
+| matricula | String(50) | Matrícula funcional do servidor | Obrigatório, Único |
+
+---
+
+### Classe: Professor
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| disciplina | String(100) | Disciplina ministrada pelo professor | Obrigatório |
+
+---
+
+### Classe: Curso
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| nome_curso | String(100) | Nome do curso | Obrigatório |
+| coordenador | String(100) | Nome do coordenador do curso | Obrigatório |
+
+---
+
+### Classe: Infração
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| idInfracao | String(50) | Identificador único da infração | Chave Primária |
+| aluno | Aluno | Aluno envolvido na infração | Obrigatório |
+| professor | Professor | Professor que registrou a infração | Obrigatório |
+| descricao | String(255) | Descrição detalhada da ocorrência | Obrigatório |
+| tipo | String(30) | Tipo da infração (leve, média ou grave) | Obrigatório |
+| data | Date | Data do registro da infração | Obrigatório |
+| status | String(30) | Situação da infração (pendente, analisada, concluída) | Obrigatório |
+| penalidadeAplicada | String(100) | Penalidade aplicada à infração | Opcional |
+
+---
+
+### Classe: DiretoriaEnsino
+
+| Atributo | Tipo | Descrição | Regras / Restrições |
+|--------|------|-----------|-------------------|
+| listaInfracoes | List<Infração> | Lista de infrações registradas no sistema | Gerenciada pelo sistema |
+
+---
+
+
 # 5. Recursos do Produto(Funcionalidades)
 * Registro digital de advertências pelos professores.
 * Assinaturas eletrônicas para os pais sem a necessidade de ida ao campus.
