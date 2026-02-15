@@ -2,7 +2,7 @@
 **Sistema de Gestão de Indisciplinas**
 
 ## 1. Visão Geral
-O modelo de classes foi projetado para representar as principais entidades e seus relacionamentos no processo de gestão de infrações disciplinares no ambiente institucional. A estrutura utiliza **herança (generalização)** para agrupar os diferentes papéis de usuários a partir da superclasse abstrata **Pessoa**, promovendo reutilização de atributos comuns e melhor organização do sistema.
+O modelo de classes foi projetado para representar as principais entidades e seus relacionamentos no processo de gestão de infrações disciplinares no ambiente institucional. A estrutura utiliza **herança (generalização)** para agrupar os diferentes papéis de usuários a partir da superclasse abstrata **Usuario**, promovendo reutilização de atributos comuns e melhor organização do sistema.
 
 As **associações entre as classes** refletem o fluxo completo do processo disciplinar, desde o registro da infração até sua análise, notificação dos envolvidos, aplicação de penalidades e conclusão. O modelo busca garantir rastreabilidade, clareza de responsabilidades e aderência ao funcionamento real da instituição.
 
@@ -11,121 +11,136 @@ As **associações entre as classes** refletem o fluxo completo do processo disc
 ## 2. Diagrama de Classes
 O diagrama de classes apresenta uma visão estrutural do sistema, evidenciando:
 
-- A superclasse **Pessoa** e suas especializações (**Aluno**, **Servidor** e **Responsável**);
-- A centralidade da classe **Infração**, responsável por conectar aluno, professor e curso;
+- A superclasse **Usuario** e suas especializações (**Aluno**, **Servidor** e **Responsável**);
+A classe Infracao é a entidade central do sistema, conectando aluno, professor, curso, penalidade, notificações e assinatura eletrônica.
 - As classes institucionais **DiretoriaEnsino** e **DiretoriaGeral**, responsáveis pelo acompanhamento e gestão das ocorrências;
 - As associações que permitem registro, consulta, análise e geração de relatórios.
-<img width="1422" height="1144" alt="classes1 drawio (1)" src="https://github.com/user-attachments/assets/9d96e818-5cb1-4054-a05d-3508590fafe5" />
+<img width="100%" alt="classes1 drawio (2)" src="https://github.com/user-attachments/assets/72ec80f8-ee17-4de1-a177-c4f38c91cfd5" />
+
 
 
 ---
 
 ## 3. Catálogo de Classes
 
-| Classe | Descrição | Atributos Principais |
-|------|---------|--------------------|
-| Pessoa | Superclasse abstrata que representa qualquer pessoa que interage com o sistema. | nome, email, endereco, numeroCelular |
-| Aluno | Subclasse de Pessoa. Representa o estudante envolvido em infrações disciplinares. | matricula, curso |
-| Responsável | Subclasse de Pessoa. Representa o responsável legal pelo aluno. | parentesco |
-| Servidor | Subclasse de Pessoa. Representa servidores da instituição que utilizam o sistema. | cargo, matricula |
-| Professor | Especialização de Servidor. Representa o docente responsável por registrar infrações. | disciplina |
-| Cargo | Representa o cargo institucional ocupado por um servidor. | tipoCargo |
-| Curso | Representa o curso ao qual o aluno está vinculado. | nome_curso, coordenador |
-| Infração | Representa a ocorrência disciplinar registrada no sistema. | idInfracao, aluno, professor, descricao, tipo, data, status, penalidadeAplicada |
-| DiretoriaEnsino | Responsável pela análise, acompanhamento e validação das infrações. | listaInfracoes |
-| DiretoriaGeral | Instância responsável pelo acompanhamento institucional e relatórios gerais. | — |
-
----
+Classe | Descrição | Atributos Principais
+-- | -- | --
+Usuario | Superclasse abstrata que representa qualquer pessoa no sistema. | nome, email, endereco, numeroCelular
+Aluno | Subclasse de Usuario. Representa o estudante envolvido em infrações. | matricula, curso
+Responsavel | Subclasse de Usuario. Representa o responsável legal pelo aluno. | parentesco
+Servidor | Subclasse de Usuario. Representa funcionários da instituição. | cargo, matricula
+Professor | Especialização de Servidor. | disciplina
+Cargo | Representa o cargo institucional do servidor. | tipoCargo
+Curso | Representa o curso ao qual o aluno está vinculado. | nome_curso, coordenador
+Infracao | Representa a ocorrência disciplinar registrada no sistema. | idInfracao, aluno, professor, descricao, tipo, data, status
+Penalidade | Representa a penalidade aplicada a uma infração. | idPenalidade, descricao, tipo, prazoDias, dataAplicacao, status
+Assinatura | Representa o registro de confirmação eletrônica do responsável. | idAssinatura, dataHora, tipo, status
+Notificacao | Representa as notificações enviadas aos responsáveis. | idNotificacao, mensagem, dataHora, status
+DiretoriaEnsino | Responsável pela análise e validação das infrações. | listaInfracoes
+DiretoriaGeral | Responsável pelo acompanhamento institucional. | —
 
 ## 4. Dicionário de Dados
 
-### Classe: Pessoa
-
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| nome | String(100) | Nome completo da pessoa | Obrigatório |
-| email | String(100) | Email para login e notificações | Obrigatório, Único |
-| endereco | String(150) | Endereço residencial | Obrigatório |
-| numeroCelular | String(20) | Número de celular para contato | Obrigatório |
-
----
+### Classe: Usuario
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+nome | String(100) | Nome completo | Obrigatório
+email | String(100) | Email para login | Obrigatório, Único
+endereco | String(150) | Endereço residencial | Obrigatório
+numeroCelular | String(20) | Contato telefônico | Obrigatório
 
 ### Classe: Aluno
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+matricula | String(50) | Matrícula do aluno | Chave Primária
+curso | Curso | Curso vinculado | Obrigatório
 
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| matricula | String(50) | Matrícula única do aluno | Chave Primária |
-| curso | Curso | Curso em que o aluno está matriculado | Obrigatório |
+### Classe: Responsavel
 
----
-
-### Classe: Responsável
-
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| parentesco | String(50) | Grau de parentesco com o aluno | Obrigatório |
-
----
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+parentesco | String(50) | Grau de parentesco | Obrigatório
 
 ### Classe: Servidor
 
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| cargo | Cargo | Cargo institucional ocupado | Obrigatório |
-| matricula | String(50) | Matrícula funcional do servidor | Obrigatório, Único |
-
----
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+cargo | Cargo | Cargo institucional | Obrigatório
+matricula | String(50) | Matrícula funcional | Obrigatório, Único
 
 ### Classe: Professor
-
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| disciplina | String(100) | Disciplina ministrada pelo professor | Obrigatório |
-
----
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+cargo | Cargo | Cargo institucional | Obrigatório
+matricula | String(50) | Matrícula funcional | Obrigatório, Único
 
 ### Classe: Curso
 
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| nome_curso | String(100) | Nome do curso | Obrigatório |
-| coordenador | String(100) | Nome do coordenador do curso | Obrigatório |
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+nome_curso | String(100) | Nome do curso | Obrigatório
+coordenador | Seridor | Nome do coordenador | Obrigatório
 
----
+### Classe: Infracao
 
-### Classe: Infração
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+idInfracao | String(50) | Identificador único | Chave Primária
+aluno | Aluno | Aluno envolvido | Obrigatório
+professor | Professor | Professor responsável | Obrigatório
+descricao | String(255) | Descrição detalhada | Obrigatório
+tipo | TipoInfracao  | Classificação da infração | Obrigatório
+data | Date | Data de registro | Obrigatório
+status | StatusInfracao  | Situação da infração | Obrigatório
+penalidade | Penalidade | Penalidade associada | Opcional
 
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| idInfracao | String(50) | Identificador único da infração | Chave Primária |
-| aluno | Aluno | Aluno envolvido na infração | Obrigatório |
-| professor | Professor | Professor que registrou a infração | Obrigatório |
-| descricao | String(255) | Descrição detalhada da ocorrência | Obrigatório |
-| tipo | String(30) | Tipo da infração (leve, média ou grave) | Obrigatório |
-| data | Date | Data do registro da infração | Obrigatório |
-| status | String(30) | Situação da infração (pendente, analisada, concluída) | Obrigatório |
-| penalidadeAplicada | String(100) | Penalidade aplicada à infração | Opcional |
+### Classe: Penalidade
 
----
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+idPenalidade | String(50) | Identificador único | Chave Primária
+descricao | String(255) | Descrição da penalidade | Obrigatório
+tipo | TipoPenalidade  | Tipo da penalidade | Obrigatório
+prazoDias | Integer | Prazo de cumprimento | Opcional
+dataAplicacao | Date | Data da aplicação | Obrigatório
+status | StatusPenalidade | Situação da penalidade | Obrigatório
 
-### Classe: DiretoriaEnsino
+### Classe: Assinatura
 
-| Atributo | Tipo | Descrição | Regras / Restrições |
-|--------|------|-----------|-------------------|
-| listaInfracoes | List<Infração> | Lista de infrações registradas no sistema | Gerenciada pelo sistema |
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+idAssinatura | String(50) | Identificador único | Chave Primária
+dataHora | DateTime | Data e hora da assinatura | Obrigatório
+tipo | TipoAssinatura | Tipo de assinatura | Obrigatório
+status | StatusAssinatura | Situação da assinatura | Obrigatório
 
----
+### Classe: Notificacao
 
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+idNotificacao | String(50) | Identificador único | Chave Primária
+mensagem | String(255) | Conteúdo da notificação | Obrigatório
+dataHora | DateTime | Data e hora do envio | Obrigatório
+status | StatusNotificacao | Situação da notificação | Obrigatório
+
+### Classe: Cargo
+
+Atributo | Tipo | Descrição | Regras
+-- | -- | -- | --
+idCargo | String(50) | Identificador único | Chave Primária
+tipoCargo | TipoCargo | Tipo do cargo | Obrigatório
 
 # 5. Recursos do Produto(Funcionalidades)
-* Registro digital de advertências pelos professores.
-* Assinaturas eletrônicas para os pais sem a necessidade de ida ao campus.
-* Notificações automáticas enviadas aos responsáveis.
-* Acesso dos responsáveis ao histórico de ocorrências.
-* Alertas para os alunos sobre suas infrações e riscos de penalidade.
-* Sistema sugere a penalidade de acordo com a descrição do professor.
-* Coordenação revisa a penalidade pelo sistema, edita (se necessário) e dá continuidade. 
-* Relatórios gerais para gestão escolar acompanhar o comportamento dos alunos.
+- Registro digital de infrações pelos professores.
+- Sugestão automática de penalidade conforme regras do sistema.
+- Análise e validação pela coordenação.
+- Aplicação de penalidade vinculada à infração.
+- Geração automática de notificações.
+- Envio de notificações aos responsáveis.
+- Registro de assinatura eletrônica.
+- Controle de status das infrações e penalidades.
+- Consulta ao histórico do aluno.
+- Relatórios institucionais completos.
 # 6. Casos de uso
 ## 6.1 Diagrama de casos de uso
 
