@@ -8,7 +8,7 @@ O diagrama abaaixo oferece uma representação visual do modelo.
 <img width="100%" alt="classes1 drawio (2)" src="https://github.com/user-attachments/assets/95310c40-ab25-4d75-8f33-71b852f23388" />
 
 
-# #. Catálogo de classes
+# 3. Catálogo de classes
 A seguir, uma descrição detalhada de cada classe, suas responsabilidades e atributos principais.
 Classe | Descrição | Atributos Principais
 -- | -- | --
